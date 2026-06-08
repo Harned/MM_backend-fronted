@@ -1,0 +1,15 @@
+{
+  "name": "mm-school-platform",
+  "private": true,
+  "scripts": {
+    "setup:backend": "cd MM_backend-main && python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+    "setup:frontend": "npm --prefix MM_web_page-web-front --cache .npm-cache install",
+    "setup": "npm run setup:backend && npm run setup:frontend",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "backend:dev": "cd MM_backend-main && .venv/bin/python run.py",
+    "frontend:dev": "npm --prefix MM_web_page-web-front run dev -- --host 0.0.0.0",
+    "dev": "npm run db:up && (npm run backend:dev & npm run frontend:dev)",
+    "build": "npm --prefix MM_web_page-web-front run build"
+  }
+}

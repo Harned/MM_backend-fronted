@@ -1,0 +1,458 @@
+/* ============================================
+   SECTION — w:1600 bg:#F5F7FA
+   ============================================ */
+.section {
+  width: 100%;
+  min-height: 1062px;
+  background: var(--Background, #F5F7FA);
+  display: flex;
+  justify-content: center;
+}
+
+/* ============================================
+   CONTAINER — w:1472 top:64 left:64 gap:16
+   ============================================ */
+.container {
+  width: 1472px;
+  max-width: calc(100vw - 128px);
+  margin-top: 64px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ============================================
+   TITLE — h:28 Roboto 500 24px #21242B
+   ============================================ */
+.title {
+  min-height: 28px;
+  margin: 0;
+
+  font-family: var(--mm-font-heading);
+  font-weight: 500;
+  font-size: var(--mm-text-section);
+  line-height: var(--mm-line-tight);
+  letter-spacing: var(--mm-letter-normal);
+
+  color: var(--Font, #21242B);
+
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================
+   DIVIDER — 2px solid #3E404433
+   ============================================ */
+.divider {
+  border: none;
+  border-top: 2px solid #3E404433;
+  margin: 0;
+}
+
+/* ============================================
+   CONTROLS — h:32 justify-content:space-between
+   ============================================ */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+}
+
+/* ============================================
+   MONTH PILL — w:124 h:32 gap:4 br:16 p:4
+   ============================================ */
+.monthPill {
+  display: flex;
+  align-items: center;
+  width: 124px;
+  height: 32px;
+  gap: 4px;
+  border-radius: 16px;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.calendarIcon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+/* Текст месяца — w:105 h:23 Roboto 500 20px */
+.monthLabel {
+  width: auto;
+  min-height: 23px;
+
+  font-family: var(--mm-font-heading);
+  font-weight: 500;
+  font-size: var(--mm-text-xl);
+  line-height: var(--mm-line-tight);
+  letter-spacing: var(--mm-letter-normal);
+  text-align: center;
+  vertical-align: middle;
+
+  color: var(--Font, #21242B);
+  white-space: nowrap;
+
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================
+   WEEK NAV — w:193 h:23 gap:8
+   ============================================ */
+.weekNav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.arrowButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+  line-height: 0;
+}
+
+.arrowButton:hover {
+  background: rgba(62, 64, 68, 0.08);
+}
+
+/* Стрелка — исходный PNG angle-down (смотрит вниз), поворачиваем */
+.arrowIcon {
+  /* Размеры из Figma: w:14 h:7 */
+  width: 14px;
+  height: 7px;
+  object-fit: contain;
+}
+
+/* Предыдущая неделя — повернуть влево (90°) */
+.arrowLeft {
+  transform: rotate(90deg);
+}
+
+/* Следующая неделя — повернуть вправо (-90°) */
+.arrowRight {
+  transform: rotate(-90deg);
+}
+
+/* Текст недели — w:163 h:23 Roboto 500 20px */
+.weekLabel {
+  min-width: 163px;
+  min-height: 23px;
+
+  font-family: var(--mm-font-heading);
+  font-weight: 500;
+  font-size: var(--mm-text-lg);
+  line-height: var(--mm-line-tight);
+  letter-spacing: var(--mm-letter-normal);
+
+  color: var(--Font, #21242B);
+  white-space: nowrap;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   GRID — 7 колонок
+   ============================================ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid rgba(62, 64, 68, 0.15);
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+  flex: 1;
+  min-height: 500px;
+}
+
+/* ============================================
+   DAY COLUMN
+   ============================================ */
+.dayColumn {
+  border-right: 1px solid rgba(62, 64, 68, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* карточки не вылезают за границу колонки */
+  min-width: 0;
+  /* flex/grid child должен уметь сжиматься */
+}
+
+.dayColumn:last-child {
+  border-right: none;
+}
+
+.dayColumnToday {
+  background: #FAFBFC;
+}
+
+/* Заголовок дня */
+.dayHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 8px 12px;
+  border-bottom: 1px solid rgba(62, 64, 68, 0.1);
+  gap: 4px;
+}
+
+.dayName {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-2xs);
+  font-weight: 500;
+  color: rgba(33, 36, 43, 0.45);
+  line-height: 1;
+  letter-spacing: var(--mm-letter-normal);
+  text-transform: uppercase;
+}
+
+.dayNumber {
+  font-family: var(--mm-font-heading);
+  font-size: var(--mm-text-xl);
+  font-weight: 400;
+  color: #21242B;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Красный кружок для текущего дня */
+.dayNumberToday {
+  background: #E24B4A;
+  color: #ffffff;
+  border-radius: 50%;
+  font-weight: 500;
+}
+
+/* Содержимое колонки дня */
+.dayContent {
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ============================================
+   LESSON GROUP (курс + карточка)
+   ============================================ */
+.lessonGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+/* Название курса над карточкой */
+.courseLabel {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-sm);
+  font-weight: 500;
+  color: #21242B;
+  margin: 0;
+  line-height: var(--mm-line-tight);
+  letter-spacing: var(--mm-letter-normal);
+}
+
+/* ============================================
+   LESSON CARD
+   ============================================ */
+.lessonCard {
+  background: #FFFFFF;
+  border: 1px solid rgba(62, 64, 68, 0.10);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(33, 36, 43, 0.06);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lessonCard:hover {
+  background: #F8FBFF;
+  box-shadow: 0 4px 14px rgba(33, 36, 43, 0.10);
+}
+
+.lessonMeta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* Строка «Курс | Класс» — первая строка карточки преподавателя */
+.lessonCourseName {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-sm);
+  font-weight: 700;
+  color: #21242B;
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: var(--mm-letter-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Число учеников в группе — только для преподавателя */
+.lessonStudents {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-xs);
+  font-weight: 500;
+  color: rgba(33, 36, 43, 0.65);
+  margin: 0;
+  line-height: var(--mm-line-body);
+}
+
+.lessonClass {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-xs);
+  font-weight: 500;
+  color: #21242B;
+  background: rgba(33, 36, 43, 0.08);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.lessonDot {
+  font-size: var(--mm-text-sm);
+  color: rgba(33, 36, 43, 0.3);
+}
+
+.lessonDateTime {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-xs);
+  line-height: var(--mm-line-body);
+  color: rgba(33, 36, 43, 0.55);
+}
+
+.lessonTeacher {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-sm);
+  color: #21242B;
+  margin: 0;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.lessonLocation {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.locationIcon {
+  width: 14px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 1px;
+  opacity: 0.5;
+}
+
+.locationText {
+  font-family: var(--mm-font-body);
+  font-size: var(--mm-text-xs);
+  line-height: var(--mm-line-body);
+  color: rgba(33, 36, 43, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+@media (max-width: 1600px) {
+  .container {
+    max-width: calc(100vw - 80px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .container {
+    max-width: calc(100vw - 40px);
+    margin-top: 32px;
+  }
+
+  .monthLabel,
+  .weekLabel {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    min-height: auto;
+  }
+
+  .dayColumn {
+    border-right: none;
+    border-bottom: 1px solid rgba(62, 64, 68, 0.12);
+  }
+
+  .dayColumn:last-child {
+    border-bottom: none;
+  }
+
+  .dayHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 14px;
+  }
+
+  .dayContent {
+    padding: 12px 14px 16px;
+    min-height: 24px;
+  }
+
+  .lessonCard {
+    padding: 14px;
+  }
+
+  .lessonCourseName,
+  .locationText {
+    display: block;
+    -webkit-line-clamp: unset;
+    -webkit-box-orient: unset;
+  }
+
+  .controls {
+    flex-direction: column;
+    height: auto;
+    gap: 8px;
+    align-items: flex-start;
+  }
+}

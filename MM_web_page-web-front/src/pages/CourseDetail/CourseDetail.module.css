@@ -1,0 +1,346 @@
+/* ============================================
+   COURSE DETAIL PAGE
+   ============================================ */
+.courseDetailPage {
+    width: 100%;
+    min-height: auto;
+    background: #F5F7FA;
+    padding-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* ============================================
+   HERO BLOCK
+   Figma: width=1472 height=557 top=27 left=64
+   position:relative — картинки позиционируются
+   внутри него.
+   overflow:visible — girlImg и flower2 выходят
+   за верхний край (top: 0 и top: -15px).
+   ============================================ */
+.heroBlock {
+    width: calc(100% - 128px);
+    max-width: 1472px;
+    height: 557px;
+    /* фиксируем — именно от этого считаются % */
+    margin-top: 27px;
+    padding: 38px 46px;
+    box-sizing: border-box;
+
+    background: #BCDFFF;
+    border-radius: 32px;
+
+    display: flex;
+    align-items: flex-start;
+
+    position: relative;
+    overflow: visible;
+}
+
+/* ============================================
+   TEXT CONTENT
+   Figma: текст до left≈579px → ~39.3% от 1472
+   Даём немного меньше чтобы не заходил на
+   girlImg (left=48%).
+   ============================================ */
+.textContent {
+    width: 38%;
+    min-height: 466px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+}
+
+.title {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3vw, 48px);
+    line-height: 100%;
+    letter-spacing: 1.44px;
+    color: #21242B;
+}
+
+.description {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.paragraph {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: clamp(14px, 1vw, 16px);
+    line-height: 140%;
+    letter-spacing: 0.48px;
+    color: #21242B;
+}
+
+/* ============================================
+   IMAGES CONTAINER
+   Просто резервирует оставшееся место.
+   Картинки — абсолютно внутри .heroBlock.
+   ============================================ */
+.imagesContainer {
+    flex: 1;
+    position: relative;
+    min-height: 557px;
+}
+
+/* ============================================
+   КАРТИНКИ
+   Координаты из Фигмы пересчитаны в %
+   от размеров .heroBlock (1472 × 557):
+
+   flower1: left=579→39.33%, top=269→48.29%,
+            width=259→17.60%, rotate=-14.74deg
+
+   girlImg: left=707→48.03%, top=0→0%,
+            width=549→37.30%, height=557→100%
+
+   flower2: left=982→66.71%, top=-15→-2.69%,
+            width=514→34.92%
+   ============================================ */
+
+/* flower1 — маленький пазл, повёрнут -14.74° */
+.flower1 {
+    position: absolute;
+    left: 7%;
+    top: 46.2%;
+    width: 29.50%;
+    height: auto;
+    object-fit: contain;
+    transform-origin: center center;
+    filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.25));
+    z-index: 1;
+}
+
+/* girlImg — персонаж, начинается с верха блока */
+.girlImg {
+    position: absolute;
+    left: 11.03%;
+    top: -7%;
+    width: 80%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    z-index: 2;
+}
+
+/* flower2 — большой пазл, выходит за верхний край */
+.flower2 {
+    position: absolute;
+    left: 46.71%;
+    top: -10.69%;
+    /* top=-15px → -15/557 */
+    width: 61%;
+    height: auto;
+    object-fit: contain;
+    z-index: 0;
+}
+
+/* ============================================
+   ВАРИАЦИИ ДЛЯ КУРСОВ
+   .imagesLower — chess и cuboro
+   ============================================ */
+.imagesLower .girlImg {
+    top: 18.67%;
+    /* 104/557 */
+    height: auto;
+}
+
+/* ============================================
+   CAROUSEL SECTION
+   ============================================ */
+.carouselSection {
+    width: calc(100% - 128px);
+    max-width: 1472px;
+    height: 835px;
+    margin-top: 16px;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.swiper {
+    width: 100%;
+    height: 835px;
+    overflow: visible;
+    padding: 0 56px;
+    box-sizing: border-box;
+}
+
+.swiper :global(.swiper-slide) {
+    width: auto;
+    height: 835px;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   NAV BUTTONS
+   ============================================ */
+.navButtonPrev,
+.navButtonNext {
+    width: 42px;
+    height: 42px;
+    padding: 11px 12px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 100px;
+    box-shadow:
+        0px 4px 12px 0px rgba(0, 0, 0, 0.12),
+        0px 0px 1px 0px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.navButtonPrev {
+    left: 0;
+}
+
+.navButtonNext {
+    right: 0;
+}
+
+.navButtonPrev img,
+.navButtonNext img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+.navButtonPrev:hover,
+.navButtonNext:hover {
+    background: #F5F7FA;
+    box-shadow:
+        0px 6px 16px 0px rgba(0, 0, 0, 0.15),
+        0px 0px 1px 0px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+.swiper :global(.swiper-pagination) {
+    bottom: -40px;
+}
+
+.swiper :global(.swiper-pagination-bullet) {
+    background: #016AEE;
+    opacity: 0.3;
+    width: 8px;
+    height: 8px;
+}
+
+.swiper :global(.swiper-pagination-bullet-active) {
+    opacity: 1;
+    width: 20px;
+    border-radius: 4px;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 1200px) {
+    .heroBlock {
+        width: calc(100% - 64px);
+    }
+
+    .carouselSection {
+        width: calc(100% - 64px);
+    }
+}
+
+/* На планшете — колонка, картинки компактнее */
+@media (max-width: 900px) {
+    .heroBlock {
+        width: calc(100% - 40px);
+        height: auto;
+        min-height: 480px;
+        flex-direction: column;
+        padding: 28px 24px 220px;
+        /* место для картинок снизу */
+    }
+
+    .textContent {
+        width: 100%;
+        min-height: auto;
+    }
+
+    /* Перепозиционируем картинки для вертикального лэйаута */
+    .flower1 {
+        left: 5%;
+        top: auto;
+        bottom: 20px;
+        width: 22%;
+    }
+
+    .girlImg {
+        left: 20%;
+        top: auto;
+        bottom: 0;
+        width: 50%;
+        height: auto;
+    }
+
+    .flower2 {
+        left: 58%;
+        top: auto;
+        bottom: -10px;
+        width: 42%;
+    }
+
+    .carouselSection {
+        width: calc(100% - 40px);
+        height: auto;
+    }
+
+    .swiper {
+        height: auto;
+    }
+
+    .swiper :global(.swiper-slide) {
+        height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .heroBlock {
+        width: calc(100% - 24px);
+        margin-top: 12px;
+        border-radius: 20px;
+        padding: 24px 16px 180px;
+    }
+
+    .flower1 {
+        width: 28%;
+    }
+
+    .girlImg {
+        width: 58%;
+        left: 18%;
+    }
+
+    .flower2 {
+        width: 50%;
+        left: 52%;
+    }
+
+    .carouselSection {
+        width: calc(100% - 24px);
+    }
+}

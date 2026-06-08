@@ -1,0 +1,233 @@
+/* ============================================
+   FAQ SECTION
+   ============================================ */
+.faq {
+    width: 100%;
+    min-height: auto;
+    height: auto;
+    margin: 0 auto;
+  
+    background: #D9EDFF;
+  
+    padding: 40px clamp(20px, 4vw, 64px) 56px;
+  
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ============================================
+   CONTAINER
+   ============================================ */
+.container {
+    width: 100%;
+    max-width: 1600px;
+    
+    margin: 0 auto;
+    
+    box-sizing: border-box;
+}
+
+/* ============================================
+   TITLE - Заголовок
+   ============================================ */
+.title {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    margin-bottom: 48px;
+    
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    
+    color: #21242B;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ============================================
+   CONTENT - Контейнер для левой и правой частей
+   ============================================ */
+.content {
+  width: 100%;
+  max-width: 1600px;
+  
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(480px, 800px);
+  align-items: flex-start;
+  gap: 48px;
+  
+  padding: 0;
+  
+  box-sizing: border-box;
+}
+
+/* ============================================
+   LEFT SIDE - Левая часть (декоративные картинки)
+   ============================================ */
+.leftSide {
+  width: 100%;
+  position: relative;
+  
+  min-height: 620px;
+  top: 0;
+}
+
+.decorativeElements {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.boyBook {
+  position: absolute;
+  
+  width: min(100%, 673px);
+  height: auto;
+  
+  top: 56px;
+  left: 0;
+  
+  object-fit: contain;
+  
+  /* Слой */
+  z-index: 1;
+}
+
+.question1 {
+  position: absolute;
+  
+  width: min(34%, 231px);
+  height: auto;
+  
+  top: 0;
+  left: 8%;
+  
+  
+  object-fit: contain;
+  
+  /* Слой над мальчиком */
+  z-index: 2;
+}
+
+.question2 {
+  position: absolute;
+  
+  width: min(18%, 114px);
+  height: auto;
+  
+  top: 190px;
+  right: 8%;
+  
+  
+  object-fit: contain;
+  
+  z-index: 2;
+}
+
+.question3 {
+  position: absolute;
+  
+  width: min(13%, 85px);
+  height: auto;
+  
+  top: 440px;
+  left: 12%;
+  
+  
+  object-fit: contain;
+  
+  /* Слой */
+  z-index: 2;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ - декоративные элементы
+   ============================================ */
+
+@media (max-width: 1600px) {
+  .leftSide {
+    min-height: 560px;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Прячем декоративные элементы на планшетах */
+  .leftSide {
+    display: none;
+  }
+}
+
+/* ============================================
+   RIGHT SIDE - Правая часть (аккордеон)
+   ============================================ */
+.rightSide {
+  width: 100%;
+  min-height: auto;
+  
+  /* top: 195px уже учтено в margin-bottom заголовка */
+  /* left: 715px - автоматически через justify-content */
+  
+  display: flex;
+  flex-direction: column;
+  
+  /* Gap между вопросами: 15px */
+  gap: 15px;
+  
+  flex-shrink: 0;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+@media (max-width: 1600px) {
+  .content {
+    grid-template-columns: minmax(260px, 0.8fr) minmax(440px, 700px);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .title {
+    width: auto;
+    max-width: 90%;
+    font-size: 40px;
+  }
+  
+  .content {
+    display: block;
+    padding: 0;
+  }
+  
+  .leftSide {
+    display: none; /* Прячем картинки на планшетах */
+  }
+  
+  .rightSide {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .faq {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  
+  .title {
+    font-size: 32px;
+    margin-bottom: 30px;
+  }
+  
+  .content {
+    padding: 0 20px;
+  }
+}

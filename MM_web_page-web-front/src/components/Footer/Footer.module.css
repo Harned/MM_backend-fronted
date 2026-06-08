@@ -1,0 +1,222 @@
+.footer {
+  background-color: #fff;
+  padding: 32px clamp(20px, 5vw, 64px);
+  color: #21242B;
+  position: relative;
+}
+
+.container {
+  width: min(1164px, 100%);
+  min-height: 299px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(220px, 316px) 1px minmax(280px, 398px) 147px;
+  align-items: start;
+  justify-content: space-between;
+  gap: clamp(28px, 6vw, 90px);
+  position: relative;
+}
+
+.leftColumn {
+  width: 100%;
+  min-height: 299px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.rightColumn {
+  width: 100%;
+  min-height: 296px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.linksContainer {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+}
+
+.heading {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
+
+.rightHeading {
+  margin: 0;
+  width: 100%;
+  font-family: Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+
+.contactsColumn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contactRow {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.contactIcon {
+  width: 38px;
+  height: 38px;
+}
+
+.contactText {
+  font-family: Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.links li {
+  width: auto;
+}
+
+.links a {
+  color: #21242B;
+  text-decoration: none;
+  font-family: Roboto, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-align: left;
+  width: fit-content;
+}
+
+.divider {
+    width: 1px;
+    min-height: 299px;
+    border-left: 2px solid #21242B;
+}
+
+.info {
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+
+.contactItem {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.contactLabel {
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.contactLink {
+  color: #1f1f24;
+  text-decoration: underline;
+}
+
+.workTime {
+    font-family: Roboto;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: 0;
+    color:  #21242B;
+    margin: 0;
+}
+
+.bottom {
+  display: flex;
+  justify-content: flex-end;
+  align-self: end;
+}
+
+.logo {
+  width: 147px;
+  height: 130px;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .footer {
+    padding: 28px 24px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    min-height: auto;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .leftColumn,
+  .rightColumn {
+    min-height: auto;
+  }
+
+  .heading {
+    font-size: 26px;
+  }
+
+  .rightHeading,
+  .workTime {
+    font-size: 20px;
+  }
+
+  .bottom {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 24px 20px;
+  }
+
+  .heading {
+    font-size: 22px;
+  }
+
+  .rightHeading,
+  .workTime {
+    font-size: 18px;
+  }
+
+  .contactText {
+    font-size: 17px;
+  }
+
+  .logo {
+    width: 110px;
+    height: auto;
+  }
+}

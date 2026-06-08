@@ -1,0 +1,11 @@
+.DS_Store
+.npm-cache/
+
+**/.venv/
+**/.pycache/
+**/__pycache__/
+**/.pytest_cache/
+**/.coverage
+
+**/node_modules/
+**/dist/

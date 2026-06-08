@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:15
+    container_name: mm_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mm_user
+      POSTGRES_PASSWORD: mm_password
+      POSTGRES_DB: mm_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - mm_postgres_data:/var/lib/postgresql/data
+      - ./MM_backend-main/database/schema_v3.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./MM_backend-main/database/seed/test_data_20_each_v2.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mm_user -d mm_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mm_postgres_data:

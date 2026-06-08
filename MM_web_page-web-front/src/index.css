@@ -1,0 +1,51 @@
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --mm-font-heading: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mm-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mm-font-accent: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --mm-text-2xs: 12px;
+  --mm-text-xs: 13px;
+  --mm-text-sm: 14px;
+  --mm-text-md: 16px;
+  --mm-text-lg: 18px;
+  --mm-text-xl: 20px;
+  --mm-text-section: 24px;
+  --mm-text-page: 40px;
+  --mm-text-display: 48px;
+
+  --mm-line-tight: 1.15;
+  --mm-line-body: 1.4;
+  --mm-letter-normal: 0;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--mm-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #FAFAFA;
+  overflow-x: clip;
+}
+
+h1 {
+  font-family: var(--mm-font-heading);
+  font-size: var(--mm-text-page);
+  line-height: var(--mm-line-tight);
+  letter-spacing: var(--mm-letter-normal);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}

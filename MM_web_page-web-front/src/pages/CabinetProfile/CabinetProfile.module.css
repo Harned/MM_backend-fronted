@@ -1,0 +1,735 @@
+/* ============================================
+   SECTION — w:1600 h:1041 bg:#F5F7FA
+   ============================================ */
+.section {
+  width: 100%;
+  min-height: 1041px;
+  background: var(--Background, #F5F7FA);
+  display: flex;
+  justify-content: center;
+  overflow-x: clip;
+}
+
+/* ============================================
+   CONTAINER — внутренний контейнер
+   Повторяет паттерн CabinetSchedule:
+   max-width 1472px, отступ сверху 60px
+   ============================================ */
+.container {
+  width: min(1472px, calc(100% - 128px));
+  /* top:60 от верхней границы секции */
+  margin-top: 60px;
+  padding-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  /* gap между элементами задаётся отдельно через margin */
+  gap: 0;
+}
+
+/* ============================================
+   TITLE «Профиль»
+   w:107 h:28 Roboto 500 24px #21242B
+   letter-spacing 3% left:73 (64+9 = отступ контейнера)
+   ============================================ */
+.title {
+  width: 107px;
+  height: 28px;
+  margin: 0 0 10px 9px;
+  /* отступ снизу 10px до разделителя, 9px слева (73-64) */
+
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  text-align: center;
+  vertical-align: middle;
+
+  color: var(--Font, #21242B);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   DIVIDER — border: 2px solid #3E404433
+   ============================================ */
+.divider {
+  border: none;
+  border-top: 2px solid rgba(62, 64, 68, 0.2);
+  margin: 0;
+  width: 100%;
+}
+
+/* ============================================
+   INFO BLOCK — аватарка + ФИО + телефон
+   top:115 → отступ 17px от разделителя (98+17=115)
+   ============================================ */
+.infoBlock {
+  display: flex;
+  align-items: flex-start;
+  padding: 24px 29px;
+  margin-bottom: 17px;
+  gap: 45px;
+  border-radius: 16px;
+  /* Figma: var(--Blue-100, #F0F8FF) */
+  background: #F0F8FF;
+  min-width: 0;
+}
+
+/* ============================================
+   AVATAR — w:189 h:189
+   ============================================ */
+.avatar {
+  width: 189px;
+  height: 189px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Аватарка-заглушка */
+.avatarPlaceholder {
+  width: 189px;
+  height: 189px;
+  border-radius: 50%;
+  background: #016AEE;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================
+   USER INFO — w:555 h:89 gap:13
+   top:165 → top аватарки(115) + (189-89)/2 = центр по вертикали
+   left:327
+   ============================================ */
+.userInfo {
+  display: flex;
+  flex-direction: column;
+  width: 555px;
+  gap: 13px;
+  /* Выравниваем по центру аватарки (189px): (189-89)/2 = 50px сверху */
+  margin-top: 50px;
+  min-width: 0;
+}
+
+/* ============================================
+   INFO ROW — строка «метка: значение»
+   ============================================ */
+.infoRow {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  min-width: 0;
+}
+
+/* ФИО row — gap:28 */
+.infoRow:first-child {
+  gap: 28px;
+}
+
+/* Телефон row — gap:15 */
+.infoRow:last-child {
+  gap: 15px;
+}
+
+/* ============================================
+   LABEL — «ФИО:» / «Номер телефона:»
+   Roboto 600 32px #21242B letter-spacing 3%
+   ============================================ */
+.infoLabel {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--Font, #21242B);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   VALUE NAME — «Василий Пупкин Мупкин»
+   w:390 h:38 Roboto 600 32px #333333
+   ============================================ */
+.infoValueName {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  text-align: center;
+  vertical-align: middle;
+  color: #333333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ============================================
+   VALUE — телефон
+   w:265 h:38 Roboto 600 32px #21242B
+   ============================================ */
+.infoValue {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--Font, #21242B);
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ============================================
+   COURSES BLOCK
+   w:239 h:122 top:337 left:64 gap:32
+   от разделителя2 (top:321) отступ 16px вниз
+   ============================================ */
+.coursesBlock {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 32px;
+  padding: 16px 0 19px 0;
+}
+
+/* «Курсы» — w:239 h:28 Roboto 500 24px #21242B */
+.coursesTitle {
+  height: 28px;
+  margin: 0;
+
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+
+  color: var(--Font, #21242B);
+
+  display: flex;
+  align-items: center;
+}
+
+/* ============================================
+   COURSES LIST — w:239 h:62 gap:16
+   ============================================ */
+.coursesList {
+  display: flex;
+  flex-direction: column;
+  width: 239px;
+  gap: 16px;
+}
+
+/* ============================================
+   COURSE ROW — w:239 h:23 gap:8
+   ============================================ */
+.courseRow {
+  display: flex;
+  align-items: center;
+  width: 239px;
+  height: 23px;
+  gap: 8px;
+}
+
+.folderCourse {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Текст курса — w:214 h:23 Roboto 500 20px #21242B letter-spacing 3% */
+.courseText {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  text-align: center;
+  vertical-align: middle;
+  color: var(--Font, #21242B);
+  white-space: nowrap;
+}
+
+/* Стрелка — w:14 h:7 angle:180deg (повёрнута вверх) #7A7A7A */
+.courseArrow {
+  width: 14px;
+  height: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+
+  filter: brightness(0.129) sepia(1) hue-rotate(210deg) saturate(0.5);
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+@media (max-width: 1200px) {
+
+  .infoLabel,
+  .infoValueName,
+  .infoValue {
+    font-size: 24px;
+  }
+
+  .userInfo {
+    width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 40px);
+    margin-top: 32px;
+  }
+
+  .infoBlock {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 18px;
+  }
+
+  .userInfo {
+    margin-top: 0;
+    width: 100%;
+    align-items: center;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    height: auto;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .infoLabel,
+  .infoValueName,
+  .infoValue {
+    font-size: 20px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ============================================
+   ДЛЯ РОДИТЕЛЯ — секции рядом
+   ============================================ */
+.parentSections {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.section_inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Аватарка ребёнка в строке курса */
+.childAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #016AEE;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   CHILD SWITCHER
+   Figma: w:276 h:57 radius:16 gap:8
+   ============================================ */
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: fit-content;
+  height: 57px;
+  padding: 5px;
+  border-radius: 16px;
+  /* Figma: #E5E6E9 — серый трек переключателя */
+  background: #E5E6E9;
+  box-sizing: border-box;
+}
+
+/* Общие стили кнопки переключателя */
+.switcherBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: 128px;
+  height: 46px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0.03em;
+  color: var(--Font, #21242B);
+
+  transition: background 0.2s;
+}
+
+/* Активная кнопка — Blue-400 */
+.switcherBtnActive {
+  background: var(--Blue-400, #BCDFFF);
+}
+
+/* Неактивная кнопка — Figma: var(--Background, #F5F7FA) */
+.switcherBtnInactive {
+  background: #F5F7FA;
+}
+
+.switcherBtnInactive:hover {
+  background: #E8F4FF;
+}
+
+/* Аватарка внутри кнопки 26×26 */
+.switcherAvatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #016AEE;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.switcherAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.switcherName {
+  line-height: 1;
+}
+
+/* ============================================
+   COURSES HEADER ROW — заголовок «Курсы» + switcher
+   ============================================ */
+.coursesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+/* ============================================
+   COURSE CARD
+   Figma: w:1472 h:124 radius:16 bg:#FFFFFF
+   ============================================ */
+.courseCard {
+  width: 100%;
+  border-radius: 16px;
+  /* Figma: linear-gradient(90deg, #F5F7FA 0%, #BCDFFF 100%) */
+  background: linear-gradient(90deg, #F5F7FA 0%, #BCDFFF 100%);
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* Внутренний контейнер
+   Figma: w:1413 h:87 top:18 left:29 justify:space-between
+   padding = top:18 left:29 → 18px 29px */
+.courseCardInner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 29px;
+  box-sizing: border-box;
+  gap: 32px;
+  min-width: 0;
+}
+
+/* Левая часть
+   Figma: w:476 h:76 gap:32 */
+.courseCardLeft {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Строка «Математика  9 класс»
+   Figma: w:476 h:22 */
+.courseCardTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* «Математика» — Inter Bold 16px #21242B ls:3% */
+.courseSubject {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0.03em;
+  color: #21242B;
+}
+
+/* «9 класс» — Inter Medium 16px #21242B ls:3% */
+.courseClass {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0.03em;
+  color: #21242B;
+}
+
+/* Мета-строка «Вася | Вс, 10:00 - 12:00 | Преподаватель»
+   Figma: w:476 h:22 Inter Medium 16px #3E4044 ls:3% */
+.courseCardMeta {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 140%;
+  letter-spacing: 0.03em;
+  color: #3E4044;
+  overflow-wrap: anywhere;
+}
+
+/* ── Детали курса: 4 строки «метка — значение» ── */
+.courseDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.courseDetailRow {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Метка: «ФИО преподавателя» — серый Inter Regular 14px */
+.courseDetailLabel {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 140%;
+  color: #6B6F76;
+  white-space: nowrap;
+  min-width: 240px;
+  flex-shrink: 0;
+}
+
+/* Значение: «Гарцева Карина Александровна» — тёмный Inter Medium 14px */
+.courseDetailValue {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 140%;
+  color: #21242B;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Кнопка «Перейти в журнал» + стрелка
+   Figma: w:168 h:22 gap:8
+   Текст: w:153 Inter Medium 16px #016AEE ls:3%
+   Стрелка: w:14 h:7 angle:90deg #016AEE */
+.journalLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0.03em;
+  color: #016AEE;
+
+  white-space: nowrap;
+  transition: color 0.15s;
+}
+
+.journalLink:hover {
+  color: #0052CC;
+}
+
+/* Стрелка angle-down.png повёрнутая на -90deg → указывает вправо
+   Figma: w:14 h:7 */
+.journalArrow {
+  width: 14px;
+  height: 7px;
+  object-fit: contain;
+  transform: rotate(-90deg);
+  filter: invert(24%) sepia(98%) saturate(2000%) hue-rotate(210deg) brightness(90%);
+  flex-shrink: 0;
+}
+
+/* Список карточек курсов */
+.courseCardsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.emptyCourses {
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  color: #B3B3B3;
+  padding: 32px 0;
+  text-align: center;
+}
+
+/* ============================================
+   GROUPS BADGE — «5 групп» справа от заголовка
+   Figma: w:85 h:28 radius:8 bg:#D9EDFF
+   Roboto 500 20px #3E4044 ls:3%
+   ============================================ */
+.groupsBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: #D9EDFF;
+
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0.03em;
+  color: #3E4044;
+  white-space: nowrap;
+}
+
+/* ============================================
+   COURSE FILES — прикреплённые файлы
+   ============================================ */
+.courseFiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.courseFile {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #D9EDFF;
+
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: #016AEE;
+  cursor: pointer;
+}
+
+.courseFile:hover {
+  background: #BCDFFF;
+}
+
+@media (max-width: 768px) {
+  .coursesHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .courseCardInner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .courseDetailRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .courseDetailLabel {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .courseDetailValue {
+    width: 100%;
+  }
+
+  .journalLink {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .avatar,
+  .avatarPlaceholder {
+    width: 132px;
+    height: 132px;
+  }
+
+  .avatarPlaceholder {
+    font-size: 40px;
+  }
+
+  .courseCardTitle {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+}

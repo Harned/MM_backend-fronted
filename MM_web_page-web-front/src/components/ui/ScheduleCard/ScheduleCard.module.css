@@ -1,0 +1,141 @@
+.card {
+   width: 100%;
+   min-height: 232px;
+   padding: 16px;
+   background: #FFFFFF;
+   border-radius: 18px;
+   box-shadow:
+      0px 4px 12px 0px rgba(0, 0, 0, 0.12),
+      0px 0px 1px 0px rgba(0, 0, 0, 0.12);
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+   box-sizing: border-box;
+}
+
+/* Все внутренние блоки — 100% вместо фиксированных 336px */
+.infoContainer {
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   gap: 14px;
+}
+
+.classText {
+   width: 100%;
+   font-family: var(--mm-font-body);
+   font-weight: 700;
+   font-size: var(--mm-text-lg);
+   line-height: var(--mm-line-tight);
+   letter-spacing: var(--mm-letter-normal);
+   color: #333333;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+}
+
+.teacherScheduleContainer {
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   gap: 8px;
+}
+
+.teacherName {
+   width: 100%;
+   font-family: var(--mm-font-body);
+   font-weight: 500;
+   font-size: var(--mm-text-md);
+   line-height: var(--mm-line-body);
+   letter-spacing: var(--mm-letter-normal);
+   color: #333333;
+   white-space: normal;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+}
+
+.scheduleTime {
+   width: auto;
+   min-height: 22px;
+   padding: 0 4px 0 6px;
+   border-radius: 6px;
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   white-space: nowrap;
+}
+
+.timeIcon {
+   width: 16px;
+   height: 16px;
+   object-fit: contain;
+   flex-shrink: 0;
+}
+
+.timeText {
+   width: auto;
+   font-family: var(--mm-font-body);
+   font-weight: 500;
+   font-size: var(--mm-text-sm);
+   line-height: var(--mm-line-body);
+   letter-spacing: var(--mm-letter-normal);
+   color: #5C5C5C;
+   white-space: nowrap;
+}
+
+.locationContainer {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px 8px 6px;
+   border: 0.6px solid rgba(0, 0, 0, 0.2);
+   border-radius: 8px;
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   box-sizing: border-box;
+}
+
+.locationIcon {
+   width: 16px;
+   height: 16px;
+   object-fit: contain;
+   flex-shrink: 0;
+}
+
+.locationText {
+   flex: 1;
+   min-width: 0;
+   font-family: var(--mm-font-body);
+   font-weight: 500;
+   font-size: var(--mm-text-sm);
+   line-height: var(--mm-line-body);
+   letter-spacing: var(--mm-letter-normal);
+   color: #5C5C5C;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: normal;
+   display: -webkit-box;
+   -webkit-line-clamp: 2;
+   -webkit-box-orient: vertical;
+}
+
+.startDate {
+   width: 100%;
+   min-height: 38px;
+   padding: 8px 10px 8px 6px;
+   background: #D9EDFF;
+   border-radius: 8px;
+   font-family: var(--mm-font-body);
+   font-weight: 500;
+   font-size: var(--mm-text-sm);
+   line-height: var(--mm-line-body);
+   letter-spacing: var(--mm-letter-normal);
+   color: #016AEE;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   box-sizing: border-box;
+}

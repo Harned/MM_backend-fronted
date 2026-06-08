@@ -1,0 +1,752 @@
+.section {
+    width: 100%;
+    min-height: 888px;
+    background: var(--Background, #F5F7FA);
+    display: flex;
+    justify-content: center;
+    overflow-x: clip;
+}
+
+.container {
+    width: min(1472px, calc(100% - 128px));
+    margin-top: 61px;
+    padding-bottom: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ── Заголовок ── */
+.titleBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.title {
+    height: 28px;
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    color: var(--Font, #21242B);
+    display: flex;
+    align-items: center;
+}
+
+.divider {
+    border: none;
+    border-top: 2px solid rgba(62, 64, 68, 0.2);
+    margin: 0;
+    width: 100%;
+}
+
+/* ── Вкладки (для ребёнка) ── */
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    height: 44px;
+}
+
+/* Активная вкладка ребёнка */
+.tabActive {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 246px;
+    height: 44px;
+    border-radius: 16px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    background: rgba(148, 146, 146, 0.17);
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Неактивная вкладка ребёнка */
+.tabInactive {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 196px;
+    height: 32px;
+    border-radius: 16px;
+    padding: 4px;
+    box-sizing: border-box;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+
+.tabInactive:hover {
+    background: rgba(148, 146, 146, 0.08);
+}
+
+.tabIcon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.tabTextActive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    color: var(--Font, #21242B);
+    white-space: nowrap;
+}
+
+.tabTextInactive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    color: rgba(62, 64, 68, 0.8);
+    white-space: nowrap;
+}
+
+/* ============================================
+   PARENT DROPDOWN
+   ============================================ */
+.dropdownWrap {
+    position: relative;
+    display: inline-block;
+    min-width: 0;
+}
+
+/* Триггер — min-w:316 h:44 br:16 p:10 18 bg:#9492922B
+   width:max-content — не обрезает текст */
+.dropdownTrigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: min(316px, 100%);
+    max-width: 100%;
+    height: 44px;
+    border-radius: 16px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    background: rgba(148, 146, 146, 0.17);
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.dropdownTrigger:hover {
+    background: rgba(148, 146, 146, 0.25);
+}
+
+/* Текст триггера — Inter 500 16px #21242B */
+.dropdownTriggerText {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    text-align: center;
+    vertical-align: middle;
+    color: var(--Font, #21242B);
+    white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Стрелка триггера */
+.dropdownArrow {
+    width: 14px;
+    height: 7px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.dropdownArrowOpen {
+    transform: rotate(180deg);
+}
+
+/* Плашка выбора — w:258 h:89 br:8 bg:#fff shadow */
+.dropdownMenu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 258px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow:
+        0px 4px 12px 0px rgba(0, 0, 0, 0.12),
+        0px 0px 1px 0px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    animation: menuIn 0.15s ease;
+}
+
+@keyframes menuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Список — w:181 h:52 top:19 left:9 gap:8 */
+.dropdownList {
+    padding: 19px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 181px;
+}
+
+/* Элемент списка */
+.dropdownItem {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: opacity 0.15s ease;
+}
+
+.dropdownItem:hover {
+    opacity: 0.7;
+}
+
+/* Активный курс — Inter 500 16px #21242B */
+/* w:181 h:22 */
+.dropdownItemTextActive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    text-align: center;
+    vertical-align: middle;
+    color: var(--Font, #21242B);
+}
+
+/* Остальные курсы — Inter 500 16px #3E4044CC */
+/* w:181 h:22 */
+.dropdownItemTextInactive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    vertical-align: middle;
+    color: rgba(62, 64, 68, 0.8);
+    /* #3E4044CC */
+}
+
+/* ── Строка с месяцем ── */
+.calendarRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 32px;
+}
+
+/* Левая группа: MonthPicker + стрелки */
+.calendarLeft {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Имя преподавателя справа от месяца
+   Figma: w:319 h:23 Roboto 500 20px #21242B ls:3% */
+.teacherName {
+    height: 23px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    text-align: center;
+    vertical-align: middle;
+    color: var(--Font, #21242B);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+.monthNav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.arrowBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.15s ease;
+}
+
+.arrowBtn:hover {
+    background: rgba(62, 64, 68, 0.08);
+}
+
+.arrowIcon {
+    width: 14px;
+    height: 7px;
+    object-fit: contain;
+}
+
+.arrowLeft {
+    transform: rotate(90deg);
+}
+
+.arrowRight {
+    transform: rotate(-90deg);
+}
+
+/* ── Сетка карточек ── */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+/* ============================================
+   LESSON CARD
+   ============================================ */
+.lessonCard {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 180px;
+    min-width: 0;
+    cursor: pointer;
+    transition: box-shadow 0.15s ease;
+}
+
+.lessonCard:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Голубая карточка — все занятия НЕ на текущей неделе
+   (прошедшие и будущие вне текущей недели) */
+.lessonCardBlue {
+    background: #D9EDFF;
+}
+
+/* Белая карточка (текущая неделя) — уже задана в .lessonCard */
+
+.lessonTopic {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #21242B;
+    overflow-wrap: anywhere;
+}
+
+/* .lessonTeacher удалён — ФИО преподавателя теперь в строке месяца */
+
+.lessonMeta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.lessonDate {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: rgba(33, 36, 43, 0.6);
+    white-space: normal;
+}
+
+.attendance {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.checkbox {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1.5px solid rgba(33, 36, 43, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.checkboxChecked {
+    background: #016AEE;
+    border-color: #016AEE;
+}
+
+.attendanceLabel {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: rgba(33, 36, 43, 0.6);
+    white-space: nowrap;
+}
+
+.materials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.fileChip {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: #016AEE;
+    background: rgba(1, 106, 238, 0.08);
+    border-radius: 4px;
+    padding: 2px 6px;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.homework {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    line-height: 1.4;
+    color: rgba(33, 36, 43, 0.7);
+}
+
+/* ── Адаптивность ── */
+@media (max-width: 1200px) {
+    .container {
+        width: calc(100% - 64px);
+    }
+}
+
+@media (max-width: 900px) {
+    .container {
+        width: calc(100% - 40px);
+        margin-top: 32px;
+    }
+
+    .dropdownTrigger {
+        width: auto;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 24px);
+        margin-top: 28px;
+        padding-bottom: 40px;
+    }
+
+    .calendarRow {
+        flex-direction: column;
+        height: auto;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    .controlsRow {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .dropdownWrap,
+    .sortWrap,
+    .dropdownTrigger,
+    .sortTrigger {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .courseMenu,
+    .sortMenu {
+        width: 100%;
+        right: auto;
+        left: 0;
+    }
+
+    .teacherName {
+        font-size: 18px;
+        line-height: 1.2;
+        height: auto;
+        white-space: normal;
+        text-align: left;
+    }
+
+    .lessonCard {
+        padding: 14px;
+    }
+}
+
+/* ============================================
+   СТРОКА УПРАВЛЕНИЯ (курс + сортировка)
+   ============================================ */
+.controlsRow {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* ============================================
+   COURSE DROPDOWN — дропдаун выбора курса/ребёнка
+   w:316 h:88 br:8 p:16 12 gap:12
+   ============================================ */
+
+/* Меню курсов */
+.courseMenu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 316px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow:
+        0px 4px 12px 0px rgba(0, 0, 0, 0.12),
+        0px 0px 1px 0px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    animation: menuIn 0.15s ease;
+}
+
+/* Внутренний контейнер — p:16 12 gap:12 */
+.courseMenuInner {
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Строка выбора — w:264 h:22 gap:10 */
+.courseMenuItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: opacity 0.15s ease;
+}
+
+.courseMenuItem:hover {
+    opacity: 0.75;
+}
+
+/* Активный элемент — Inter 500 16px #21242B */
+.courseMenuItemTextActive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    color: var(--Font, #21242B);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Неактивный элемент — Inter 500 16px #3E4044CC */
+.courseMenuItemTextInactive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    color: rgba(62, 64, 68, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============================================
+   SORT DROPDOWN — дропдаун сортировки
+   trigger: w:216 h:44 br:16 p:10 18 gap:8
+   ============================================ */
+
+.sortWrap {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+/* Кнопка-триггер — w:216 h:44 br:16 p:10 18 */
+.sortTrigger {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 216px;
+    max-width: 100%;
+    height: 44px;
+    border-radius: 16px;
+    padding: 10px 18px;
+    box-sizing: border-box;
+    background: rgba(148, 146, 146, 0.17);
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.sortTrigger:hover {
+    background: rgba(148, 146, 146, 0.25);
+}
+
+/* Текст — Inter 500 16px #21242B */
+.sortTriggerText {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    color: var(--Font, #21242B);
+    white-space: nowrap;
+    flex: 1;
+}
+
+.sortIcon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+
+}
+
+/* Стрелка — w:14 h:7 */
+.sortArrow {
+    width: 14px;
+    height: 7px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.sortArrowOpen {
+    transform: rotate(180deg);
+}
+
+/* Меню сортировки */
+.sortMenu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    width: 216px;
+    border-radius: 8px;
+    background: #FFFFFF;
+    box-shadow:
+        0px 4px 12px 0px rgba(0, 0, 0, 0.12),
+        0px 0px 1px 0px rgba(0, 0, 0, 0.12);
+    z-index: 100;
+    animation: menuIn 0.15s ease;
+}
+
+.sortMenuInner {
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sortMenuItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    transition: opacity 0.15s ease;
+}
+
+.sortMenuItem:hover {
+    opacity: 0.75;
+}
+
+.sortMenuItemTextActive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    color: var(--Font, #21242B);
+    white-space: nowrap;
+}
+
+.sortMenuItemTextInactive {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.03em;
+    color: rgba(62, 64, 68, 0.8);
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .controlsRow {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .dropdownWrap,
+    .sortWrap,
+    .dropdownTrigger,
+    .sortTrigger {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .courseMenu,
+    .sortMenu {
+        width: 100%;
+        right: auto;
+        left: 0;
+    }
+
+    .sortTriggerText,
+    .dropdownTriggerText {
+        text-align: left;
+    }
+}

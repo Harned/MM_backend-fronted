@@ -1,0 +1,463 @@
+/* ============================================
+   HEADER
+   width: 100% — растягивается на любой экран.
+   Убраны: max-width, margin: 0 auto, isolation,
+   transform: translateZ(0) — они создавали
+   горизонтальный скролл и ломали z-index дропдауна.
+   ============================================ */
+.header {
+    background: #F5F7FA;
+    height: 80px;
+    width: 100%;
+    box-shadow: 0 4px 8px rgba(18, 18, 18, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* ============================================
+   CONTAINER
+   Горизонтальные отступы через padding — они
+   «съедаются» внутрь width:100%, а не добавляются
+   снаружи, поэтому скролла не будет никогда.
+   ============================================ */
+.container {
+    height: 100%;
+    width: 100%;
+    padding: 0 64px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* ============================================
+   LEFT SECTION
+   flex: 1 — занимает всё доступное место между
+   логотипом и правой кнопкой, не вылезая за край.
+   min-width: 0 — разрешает flex-детям сжиматься.
+   ============================================ */
+.leftSection {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* ============================================
+   ЛОГОТИП
+   Фиксируем только высоту, ширина — auto.
+   Логотип 182×66px → при height:40px ширина ~110px.
+   flex-shrink: 0 — не сжимается при нехватке места.
+   ============================================ */
+.logoLink {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.logoImage {
+    max-height: 100%;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* ============================================
+   НАВИГАЦИЯ
+   flex-wrap: nowrap + min-width:0 на leftSection
+   позволяют nav сжиматься.
+   gap через clamp: от 8px до 16px в зависимости
+   от ширины вьюпорта.
+   ============================================ */
+.nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 16px);
+    min-width: 0;
+    flex-shrink: 1;
+    /* Даём место подчёркиванию ::after — без этого оно обрезается */
+    padding-bottom: 4px;
+    overflow: visible;
+}
+
+.navLink {
+    text-decoration: none;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: clamp(14px, 1.1vw, 20px);
+    line-height: 100%;
+    letter-spacing: 0.6px;
+    color: #333333;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    /* Нужен для ::after подчёркивания */
+    position: relative;
+}
+
+.navLink:hover {
+    color: #016AEE;
+}
+
+/* Активный пункт — синий цвет + подчёркивание */
+.navLinkActive {
+    color: #016AEE;
+}
+
+.navLinkActive::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #016AEE;
+    border-radius: 1px;
+}
+
+/* ============================================
+   RIGHT SECTION
+   flex-shrink: 0 — кнопка/блок юзера не сжимается.
+   ============================================ */
+.rightSection {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   КНОПКА «ЛИЧНЫЙ КАБИНЕТ»
+   ============================================ */
+.profileLink {
+    height: 42px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: #F0F8FF;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0.48px;
+    text-align: center;
+    color: #016AEE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.profileLink:hover {
+    background: #E0F2FF;
+    box-shadow: 0px 6px 8px 0px rgba(0, 0, 0, 0.3);
+    transform: translateY(-1px);
+}
+
+.profileLink:active {
+    transform: translateY(0);
+    box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   БЛОК ПОЛЬЗОВАТЕЛЯ (залогинен)
+   w:297 h:42 gap:11
+   ============================================ */
+.userBlockWrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.userBlock {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    gap: 11px;
+    justify-content: flex-end;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: opacity 0.2s ease;
+    max-width: 297px;
+}
+
+.userBlock:hover {
+    opacity: 0.8;
+}
+
+.userName {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: clamp(14px, 1.05vw, 20px);
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    text-align: right;
+    color: #333333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 244px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.avatarPlaceholder {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #016AEE;
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+}
+
+/* ============================================
+   DROPDOWN — рендерится через портал в body,
+   позиционируется через position:fixed + inline style.
+   ============================================ */
+.dropdown {
+    width: 382px;
+    height: 169px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 9999;
+    overflow: hidden;
+    animation: dropdownIn 0.15s ease;
+    box-sizing: border-box;
+}
+
+@keyframes dropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdownInner {
+    position: absolute;
+    top: 16px;
+    left: 4px;
+    width: 374px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dropdownProfile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 374px;
+    height: 42px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.dropdownProfile:hover .dropdownName {
+    opacity: 0.7;
+}
+
+.dropdownName {
+    position: absolute;
+    left: 58px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 244px;
+    height: 23px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    text-align: center;
+    color: #333333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.15s ease;
+}
+
+.dropdownAvatar {
+    position: absolute;
+    left: 310px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.dropdownAvatarPlaceholder {
+    position: absolute;
+    left: 310px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #016AEE;
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dropdownAddSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 374px;
+    gap: 11px;
+    flex-shrink: 0;
+}
+
+.dropdownLine {
+    width: 374px;
+    border: none;
+    border-top: 2px solid rgba(62, 64, 68, 0.2);
+    margin: 0;
+}
+
+.dropdownAddAccount {
+    display: flex;
+    align-items: center;
+    width: 209px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    text-align: center;
+    color: var(--Font_02, #3E4044);
+    white-space: nowrap;
+    transition: opacity 0.15s ease;
+}
+
+.dropdownAddAccount:hover {
+    opacity: 0.7;
+}
+
+.dropdownLogout {
+    width: 374px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0.03em;
+    text-align: center;
+    color: var(--Red-800, #E82346);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.15s ease;
+}
+
+.dropdownLogout:hover {
+    opacity: 0.75;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+
+/* Планшет — убираем часть nav-ссылок или уменьшаем */
+@media (max-width: 1100px) {
+    .container {
+        padding: 0 32px;
+    }
+
+    .leftSection {
+        gap: 20px;
+    }
+}
+
+/* Небольшой планшет — скрываем nav, оставляем логотип и кнопку */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+        gap: 12px;
+    }
+
+    .nav {
+        display: none;
+    }
+
+    .userName {
+        display: none;
+    }
+
+    .profileLink {
+        font-size: 14px;
+        padding: 8px 14px;
+    }
+}
+
+/* Мобильный */
+@media (max-width: 480px) {
+    .header {
+        height: 60px;
+    }
+
+    .logoImage {
+        height: 28px;
+    }
+
+    .profileLink {
+        font-size: 13px;
+        padding: 6px 12px;
+        height: 36px;
+    }
+
+    .userBlock {
+        height: 36px;
+    }
+
+    .avatar,
+    .avatarPlaceholder {
+        width: 36px;
+        height: 36px;
+    }
+}

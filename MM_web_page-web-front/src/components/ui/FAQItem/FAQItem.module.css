@@ -1,0 +1,124 @@
+.faqItem {
+  width: 100%;
+  /* было 800px */
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.questionContainer {
+  width: 100%;
+  /* было 788px */
+  min-height: 67px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.question {
+  flex: 1;
+  /* было width: 629px — теперь занимает всё доступное */
+  min-width: 0;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-align: left;
+  color: #000000;
+  display: flex;
+  align-items: center;
+  /* Разрешаем перенос — длинные вопросы не обрезаются */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.toggleButton {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.toggleButton img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.toggleButton.open {
+  transform: rotate(45deg);
+}
+
+.toggleButton:hover {
+  opacity: 0.7;
+}
+
+.answer {
+  width: 100%;
+  /* было 769px */
+  min-height: 44px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 140%;
+  letter-spacing: 0;
+  color: #3E4044;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.divider {
+  width: 100%;
+  /* было 800px */
+  height: 0;
+  margin-top: 16px;
+  border: none;
+  border-top: 1px solid #21242B;
+}
+
+.answer~.divider {
+  margin-top: 0;
+}
+
+/* ── Адаптивность ── */
+@media (max-width: 768px) {
+  .question {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .answer {
+    font-size: 14px;
+  }
+
+  .toggleButton {
+    width: 36px;
+    height: 36px;
+  }
+}
